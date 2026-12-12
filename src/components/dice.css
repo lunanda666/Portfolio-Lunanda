@@ -1,0 +1,54 @@
+.dice-zone {
+  position: relative;
+  width: min(100%, 550px);
+  margin: auto;
+  text-align: center;
+}
+.roll { width: 100%; display: grid; justify-items: center; border-radius: 35%; }
+.sky {
+  isolation: isolate;
+  color: var(--orbit);
+  width: 100%;
+  aspect-ratio: 540 / 460;
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+.sky::before {
+  content: "";
+  position: absolute;
+  inset: -9% -9%;
+  z-index: -1;
+  background: radial-gradient(ellipse closest-side, var(--aura), transparent);
+}
+.sky svg { position: absolute; }
+.astrolabe { width: 100%; transition: transform .7s ease; }
+.die { width: 49.5%; filter: drop-shadow(0 15px 26px #1c082554); }
+.roll-label {
+  display: inline-flex;
+  gap: 9px;
+  align-items: center;
+  color: var(--accent);
+  font: 500 12px "IBM Plex Mono", monospace;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  padding: 8px 14px;
+  border-radius: 25px;
+  border: 1px solid var(--line);
+  margin-top: 1px;
+  transition: border-color .3s;
+}
+.roll:hover .roll-label { border-color: currentColor; }
+.roll-result { font-size: 13px; color: var(--muted); max-width: 340px; margin: auto; line-height: 1.5; position: absolute; inset: calc(100% + 10px) 0 auto; }
+.roll-result strong { color: var(--accent); }
+.spark, .dust { position: absolute; display: block; background: currentColor; }
+.spark { width: 13px; height: 13px; clip-path: polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%); }
+.dust { width: 2px; height: 2px; border-radius: 100%; }
+@media (prefers-reduced-motion: no-preference) {
+  .roll:hover .astrolabe { transform: rotate(5deg); }
+  .die { animation: settle .55s ease-out; }
+  @keyframes settle {
+    from { opacity: .5; transform: scale(.92) translateY(-6px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+}
