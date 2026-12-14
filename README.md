@@ -93,3 +93,6 @@ A página Projetos decide o que mostrar durante o carregamento, depois de um err
 ## Créditos
 
 Desenvolvido por Lunanda Mendes com React, Vite, React Router e Tailwind CSS. As fontes Manrope, Newsreader e IBM Plex Mono são servidas localmente. As licenças acompanham os arquivos em [public/fonts](public/fonts).
+
+Site no vercel: https://portfolio-lunanda-fb6l8x699-lrms1.vercel.app/
+
