@@ -8,7 +8,8 @@ const titles = { "/": "Portfólio", "/sobre": "Sobre", "/projetos": "Projetos" }
 export default function Layout() {
   const { pathname } = useLocation();
   useEffect(() => {
-    document.title = `${titles[pathname] ?? "Página não encontrada"} · Lunanda`;
+    const route = pathname.replace(/\/+$/, "") || "/";
+    document.title = `${titles[route] ?? "Página não encontrada"} · Lunanda`;
     window.scrollTo(0, 0);
   }, [pathname]);
 

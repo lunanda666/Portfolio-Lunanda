@@ -14,3 +14,7 @@ Thumbs.db
 
 # O guia de instalação é para uso local.
 /Guia-Portfolio-Lunanda.pdf
+
+# Estado local das plataformas de hospedagem
+.netlify/
+.vercel/

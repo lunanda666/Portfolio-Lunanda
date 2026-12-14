@@ -9,6 +9,8 @@ export default function ProjectCover({ artwork }) {
         <div className="overflow-hidden">
             <img
                 src={capas[artwork]}
+                loading="lazy"
+                decoding="async"
                 alt=""
                 className="w-full aspect-[360/170] object-cover transition-transform duration-500 group-hover:scale-105"
             />
